@@ -20,10 +20,8 @@ private:
 	size_t size;
 	size_t total;
 	size_t split_index;
-	// based on fnv-1a
 	size_t hash(const std::string &k)
 	{
-		// 64 fnv offset idk what this means just some math vro
 		uint64_t h = 14695981039346656037ULL;
 		for (char ch : k) {
 			h ^= static_cast<uint8_t>(ch);
@@ -78,7 +76,6 @@ public:
 	}
 	void insert(std::string key, std::string value)
 	{
-		// if more than 50% space is used then resize the vector
 		if (space_used() >= 0.5f) {
 			increase_size();
 		}
@@ -126,7 +123,7 @@ public:
 			}
 			off = (off + 1) % size;
 		}
-		return "key not found!!";
+		return "key not found :(";
 	}
 	void remove_elem(const std::string &key)
 	{
@@ -151,7 +148,6 @@ public:
 				old_size = size;
 			}
 		}
-
 		size_t h = hash(key);
 		size_t off = offset(h);
 		while (values.at(off).occupied || values.at(off).tombstone) {
